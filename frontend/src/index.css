@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 350 30% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 350 30% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 350 30% 15%;
+    --primary: 350 80% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 350 60% 95%;
+    --secondary-foreground: 350 80% 45%;
+    --muted: 350 20% 96%;
+    --muted-foreground: 350 20% 45%;
+    --accent: 15 90% 65%;
+    --accent-foreground: 350 30% 15%;
+    --border: 350 30% 90%;
+    --input: 350 30% 90%;
+    --ring: 350 80% 55%;
+    --radius: 1rem;
+
+    --heart-red: 350 80% 55%;
+    --heart-pink: 340 70% 65%;
+    --heart-coral: 15 90% 70%;
+    --heart-light: 350 60% 97%;
+    --heart-glow: 350 100% 70%;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+@layer utilities {
+  @keyframes fade-in-up {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.5s ease forwards;
+  }
+
+  .text-gradient-heart {
+    background: linear-gradient(135deg, hsl(var(--heart-red)), hsl(var(--heart-pink)), hsl(var(--heart-coral)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .glass {
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(20px);
+    border: 1px solid hsl(var(--border));
+  }
+}
+
